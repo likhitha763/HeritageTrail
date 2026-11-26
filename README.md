@@ -105,12 +105,12 @@ Node.js 18 or newer is recommended.
    Copy-Item .env.example .env
    ```
 4. Edit `.env` with your MySQL host, username, and password. Do not commit this file.
-5. Start both the API and frontend from this project folder in one terminal:
+5. Start both the API and frontend in one terminal, either from the project folder or from `frontend`:
    ```bash
    npm run dev
    ```
 
-The API listens on `http://localhost:3001` by default and Vite usually serves the site at `http://localhost:5173`. Both server logs appear in the same terminal; press `Ctrl+C` to stop them. Set `CLIENT_ORIGIN` in `.env` to the React app's origin if it differs from the default Vite URL.
+The API listens on `http://localhost:3001` by default and Vite usually serves the site at `http://localhost:5173`. Both server logs appear in the same terminal; press `Ctrl+C` to stop them. MySQL itself must already be installed, running, and configured with the schema and seed data. Set `CLIENT_ORIGIN` in `.env` to the React app's origin if it differs from the default Vite URL.
 
 ### API endpoints
 
