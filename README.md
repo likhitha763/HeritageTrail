@@ -58,6 +58,8 @@ Itinerary cards use a pointer-following spotlight inspired by React Bits' [Spotl
 ## 🗄️ Database Architecture
 The relational database is normalized up to the **Third Normal Form (3NF)** to eliminate data redundancy and ensure data integrity. 
 
+See the [HeritageTrails Entity-Relationship Diagram](./ER_DIAGRAM.md) for the full table and relationship view.
+
 ### Core Entities (7 Tables)
 1. **Cities:** Regional hubs hosting cultural sites.
 2. **Landmarks:** Specific heritage points of interest, linked to cities.
