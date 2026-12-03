@@ -158,6 +158,12 @@ Use **My bookings** in the header or footer to look up reservations by the email
 
 The frontend includes Home, Explore Tours, Tour Details, My bookings, and Travel guide pages. The personal day planner offers curated and self-guided plans, scheduled city landmarks, custom visitor-added places, optional meal breaks, and Maps links. Each tour detail page displays the full ordered stop timeline and a suggested schedule. Google Maps provides live route distances and travel times; HeritageTrails does not verify opening hours. Visitors can also open nearby hotel and restaurant searches for destinations and stops. The Vite development server proxies `/api` requests to the backend on port `3001`.
 
+## Deploying on Vercel
+
+The root [vercel.json](./vercel.json) configures two services in one Vercel project: `frontend` serves the Vite site at `/`, and `app` handles `/api/*` requests. The browser uses same-origin API paths, so the frontend does not need a service binding. The API connects directly to MySQL; MySQL is not a Vercel service in this repository.
+
+Set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in the Vercel project's environment variables to point to a MySQL server reachable from Vercel. Do not use the local defaults from `.env.example` in a deployment. `PORT` is assigned by Vercel; `CLIENT_ORIGIN` is only needed when allowing cross-origin API requests.
+
 ## Manual verification
 
 Run these checks in MySQL Workbench after executing `schema.sql` and `seed.sql`.
