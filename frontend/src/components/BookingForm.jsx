@@ -24,6 +24,15 @@ export default function BookingForm({ itinerary }) {
   const selectedMode = itinerary.Modes.find(
     (mode) => String(mode.TourModeID) === String(selectedModeId),
   ) || itinerary.Modes[0];
+  const capacityExceeded = selectedMode?.CapacityUnit === 'VEHICLES'
+    ? Number(form.vehicleCount) > Number(selectedMode.CapacityLimit)
+    : selectedMode?.CapacityUnit === 'PEOPLE'
+      && Number(form.groupSize) > Number(selectedMode.CapacityLimit);
+  const capacityError = capacityExceeded
+    ? selectedMode.CapacityUnit === 'VEHICLES'
+      ? `Booking is not possible: the requested number of vehicles (${form.vehicleCount}) exceeds this mode's capacity of ${selectedMode.CapacityLimit}.`
+      : `Booking is not possible: the requested number of people (${form.groupSize}) exceeds this mode's capacity of ${selectedMode.CapacityLimit}.`
+    : '';
 
   function updateField(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -42,10 +51,14 @@ export default function BookingForm({ itinerary }) {
 
   async function submitBooking(event) {
     event.preventDefault();
-    setSubmitting(true);
     setMessage('');
     setError('');
 
+    if (capacityExceeded) {
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const booking = await createBooking({
         ...form,
@@ -163,11 +176,12 @@ export default function BookingForm({ itinerary }) {
             required
           />
         </label>
-        <button className="submit-button" type="submit" disabled={submitting}>
+        <button className="submit-button" type="submit" disabled={submitting || capacityExceeded}>
           {submitting ? 'Reserving…' : 'Reserve your place'} <span aria-hidden="true">→</span>
         </button>
       </form>
 
+      {capacityError && <p className="form-feedback form-error" role="alert">{capacityError}</p>}
       {error && <p className="form-feedback form-error" role="alert">{error}</p>}
       {message && <p className="form-feedback form-success" role="status">{message}</p>}
       {message && bookingEmail && (

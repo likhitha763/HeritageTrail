@@ -275,14 +275,18 @@ app.post('/api/bookings', async (req, res, next) => {
         return res.status(400).json({ error: 'Enter a valid number of cars for your group.' });
       }
       if (parsedVehicleCount > CapacityLimit) {
-        return res.status(400).json({ error: 'Number of cars cannot exceed the available vehicle slots.' });
+        return res.status(400).json({
+          error: `Booking is not possible: the requested number of vehicles exceeds this mode's capacity of ${CapacityLimit}.`,
+        });
       }
     } else {
       if (parsedVehicleCount !== 0) {
         return res.status(400).json({ error: 'Vehicle count is only used for self-drive car tours.' });
       }
       if (parsedGroupSize > CapacityLimit) {
-        return res.status(400).json({ error: 'Number of people cannot exceed this tour option capacity.' });
+        return res.status(400).json({
+          error: `Booking is not possible: the requested number of people exceeds this mode's capacity of ${CapacityLimit}.`,
+        });
       }
     }
 
